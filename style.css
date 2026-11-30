@@ -1,0 +1,616 @@
+/* ============================================================
+   Brojang-Studios
+   A personal page styled after 2010 message boards.
+   It is NOT a forum: no accounts, no posts, no forms.
+   ============================================================ */
+
+* { box-sizing: border-box; }
+
+html { background: #e5e5e5; }
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #e5e5e5 repeating-linear-gradient(0deg, #e5e5e5 0, #e5e5e5 3px, #e3e3e3 3px, #e3e3e3 4px);
+  font-family: Verdana, Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  color: #000;
+  text-align: center;
+}
+
+#page {
+  width: 98%;
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+a { color: #006699; text-decoration: none; }
+a:visited { color: #5493b4; }
+a:hover { color: #dd6900; text-decoration: underline; }
+
+p { margin: 0 0 8px; }
+img { border: 0; }
+hr { border: 0; border-top: 1px solid #d0d0d0; margin: 10px 0; }
+
+/* ---------- header ---------- */
+
+#header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 14px;
+  background: linear-gradient(#0b5f8a, #063d5c);
+  border: 1px solid #003a56;
+  border-bottom: 0;
+}
+
+#logo a {
+  display: block;
+  text-decoration: none;
+}
+
+#logo .logo-main {
+  display: block;
+  font-family: "Trebuchet MS", Tahoma, Arial, sans-serif;
+  font-size: 27px;
+  font-weight: bold;
+  letter-spacing: -0.5px;
+  line-height: 1;
+  color: #ffffff;
+  text-shadow: 0 1px 0 #002a3f, 0 2px 3px rgba(0, 0, 0, 0.35);
+}
+
+#logo .logo-main .tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 6px 3px;
+  background: #ffa34f;
+  color: #5a2b00;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  vertical-align: 3px;
+  border: 1px solid #c97b28;
+  text-shadow: none;
+}
+
+#logo .logo-sub {
+  display: block;
+  margin-top: 6px;
+  color: #bfe0f2;
+  font-size: 11px;
+  font-family: Verdana, Arial, sans-serif;
+}
+
+#header-right {
+  text-align: right;
+  color: #cfe7f4;
+  font-size: 10px;
+  flex: 0 1 320px;
+}
+
+#header-right .top-line { margin-bottom: 6px; }
+#header-right .top-line a { color: #ffffff; }
+#header-right .top-line a:hover { color: #ffa34f; }
+
+/* ---------- nav ---------- */
+
+#navbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 5px 10px;
+  background: #006699;
+  border: 1px solid #00507a;
+  border-top: 1px solid #2b8bb8;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+#navbar a { color: #ffffff; }
+#navbar a:hover { color: #ffa34f; text-decoration: none; }
+#navbar .sep { color: #7fc0e2; padding: 0 2px; }
+#navbar .right { font-weight: normal; }
+#navbar .right a { font-weight: normal; }
+
+/* ---------- breadcrumb + headings ---------- */
+
+.crumbs {
+  padding: 7px 2px;
+  font-size: 11px;
+  color: #333333;
+}
+.crumbs a { font-weight: bold; }
+.crumbs .chev { color: #888888; padding: 0 3px; }
+
+.page-title {
+  margin: 4px 0 8px;
+  font-family: "Trebuchet MS", Tahoma, Arial, sans-serif;
+  font-size: 17px;
+  font-weight: bold;
+  color: #006699;
+}
+.page-title small {
+  font-family: Verdana, Arial, sans-serif;
+  font-size: 10px;
+  font-weight: normal;
+  color: #666666;
+}
+
+/* ---------- announcement / marquee ---------- */
+
+.marquee {
+  overflow: hidden;
+  margin: 8px 0;
+  padding: 5px 0;
+  background: #fffbe6;
+  border: 1px solid #e2c76a;
+  color: #7a5b00;
+  font-size: 11px;
+}
+
+.marquee span {
+  display: inline-block;
+  padding-left: 100%;
+  white-space: nowrap;
+  animation: marquee 26s linear infinite;
+  animation-delay: -3s;
+}
+
+@keyframes marquee {
+  to { transform: translateX(-100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee span { animation: none; padding-left: 10px; }
+}
+
+/* ---------- forum tables ---------- */
+
+.tablewrap { overflow-x: auto; }
+
+table.forum {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 1px;
+  background: #ffffff;
+  border: 1px solid #98aab1;
+}
+
+table.forum th {
+  padding: 5px 7px;
+  background: #006699;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: bold;
+  text-align: left;
+  border-right: 1px solid #2b8bb8;
+}
+
+table.forum th:last-child { border-right: 0; }
+table.forum th.c-center { text-align: center; }
+
+table.forum td {
+  padding: 5px 7px;
+  background: #efefef;
+  vertical-align: top;
+}
+
+table.forum td.row2 { background: #dee3e7; }
+table.forum td.row3 { background: #d1d7dc; }
+table.forum td.cat {
+  background: #d1d7dc;
+  font-weight: bold;
+  color: #000000;
+  padding: 4px 7px;
+}
+table.forum td.cat .cat-desc {
+  font-weight: normal;
+  color: #555555;
+  font-size: 10px;
+}
+
+table.forum tr.forum-row td { vertical-align: middle; }
+
+td.icon-cell {
+  width: 28px;
+  text-align: center;
+  padding: 5px 4px !important;
+}
+
+td.num {
+  width: 54px;
+  text-align: center;
+  color: #333333;
+  font-size: 10px;
+}
+
+td.lastpost {
+  width: 180px;
+  font-size: 10px;
+  color: #333333;
+  line-height: 1.5;
+}
+
+.lastpost .lp-title {
+  display: block;
+  font-weight: bold;
+  color: #006699;
+}
+.lastpost .lp-time { color: #666666; }
+
+.icon {
+  display: inline-block;
+  width: 18px;
+  height: 16px;
+  vertical-align: middle;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 18px 16px;
+}
+
+.icon-folder {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 16'%3E%3Cpath d='M1 3h6l1.6 1.8H17V15H1z' fill='%23f6fbfe' stroke='%237c93a8'/%3E%3Cpath d='M1 5h16v10H1z' fill='%23cfdce6' stroke='%237c93a8'/%3E%3Cpath d='M2.5 6.5h13v1H2.5z' fill='%23ffffff' opacity='.7'/%3E%3C/svg%3E");
+}
+
+.icon-thread {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 16'%3E%3Cpath d='M3 1h9l4 4v10H3z' fill='%23ffffff' stroke='%237c93a8'/%3E%3Cpath d='M12 1v4h4' fill='%23dee3e7' stroke='%237c93a8'/%3E%3Cpath d='M5 8h8M5 10h8M5 12h5' stroke='%2398aab1'/%3E%3C/svg%3E");
+}
+
+.icon-announce {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 16'%3E%3Cpath d='M2 2h14v9H8l-4 3v-3H2z' fill='%23fff2c9' stroke='%23b59122'/%3E%3Cpath d='M5 5h8M5 7h6' stroke='%23b59122'/%3E%3C/svg%3E");
+}
+
+.forum-name {
+  font-weight: bold;
+  font-size: 11px;
+}
+.forum-desc {
+  display: block;
+  margin-top: 2px;
+  color: #555555;
+  font-size: 10px;
+  line-height: 1.45;
+}
+.forum-mods {
+  display: block;
+  margin-top: 2px;
+  color: #777777;
+  font-size: 9px;
+}
+.forum-mods a { color: #666666; }
+
+/* ---------- panels ---------- */
+
+.panel {
+  border: 1px solid #98aab1;
+  background: #ffffff;
+  margin-bottom: 10px;
+}
+.panel .panel-title {
+  padding: 4px 8px;
+  background: #006699;
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 11px;
+}
+.panel .panel-body {
+  padding: 8px;
+  background: #dee3e7;
+  font-size: 11px;
+  line-height: 1.6;
+}
+.panel .panel-body.light { background: #efefef; }
+
+.two-col {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-start;
+}
+.two-col > .panel { flex: 1 1 340px; margin-bottom: 10px; }
+
+/* ---------- buttons ---------- */
+
+.btn {
+  display: inline-block;
+  padding: 3px 9px;
+  border: 1px solid #7c9cb2;
+  background: linear-gradient(#ffffff, #dbe6ee);
+  color: #006699;
+  font: bold 10px Verdana, Arial, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover { background: linear-gradient(#ffffff, #cfe7f4); color: #00507a; text-decoration: none; }
+.btn:visited { color: #006699; }
+
+.btn-primary {
+  border-color: #02405f;
+  background: linear-gradient(#0a6a9c, #03507a);
+  color: #ffffff;
+}
+.btn-primary:hover { background: linear-gradient(#0c7cb4, #045f8f); color: #ffffff; }
+.btn-primary:visited { color: #ffffff; }
+
+/* ---------- posts ---------- */
+
+table.post {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 1px;
+  background: #d1d7dc;
+  border: 1px solid #98aab1;
+  margin-bottom: 10px;
+}
+
+table.post td.post-user {
+  width: 170px;
+  background: #efefef;
+  padding: 8px;
+  text-align: center;
+  vertical-align: top;
+  line-height: 1.55;
+}
+
+table.post td.post-body {
+  background: #f7f7f7;
+  padding: 0;
+  vertical-align: top;
+}
+
+.post-head {
+  padding: 5px 8px;
+  background: #efefef;
+  border-bottom: 1px solid #d6d6d6;
+  font-size: 10px;
+  color: #555555;
+}
+.post-head .subject {
+  font-weight: bold;
+  color: #333333;
+  font-size: 11px;
+}
+.post-head .posted { float: right; color: #777777; }
+
+.post-content {
+  padding: 10px 12px 14px;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: #1a1a1a;
+}
+
+.post-content .quote {
+  margin: 8px 0;
+  padding: 6px 8px;
+  background: #ffffff;
+  border: 1px solid #d6d6d6;
+  border-left: 3px solid #98aab1;
+  color: #444444;
+  font-size: 10.5px;
+}
+.post-content .quote .quote-by { display: block; font-weight: bold; color: #006699; margin-bottom: 3px; }
+
+a.username { font-weight: bold; font-size: 12px; }
+a.username:hover { text-decoration: underline; }
+
+.avatar {
+  width: 90px;
+  height: 90px;
+  margin: 2px auto 6px;
+  border: 1px solid #98aab1;
+  background: linear-gradient(#0d4b6b, #06344d);
+  color: #ffffff;
+  font-family: "Trebuchet MS", Tahoma, sans-serif;
+  font-size: 30px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
+  user-select: none;
+}
+.avatar.green { background: linear-gradient(#2f7d3a, #14451d); }
+.avatar.orange { background: linear-gradient(#b9661b, #6e370a); }
+.avatar.gray { background: linear-gradient(#6c757a, #3b4145); }
+
+.rank {
+  margin: 2px 0 6px;
+  color: #8a5c12;
+  font-size: 10px;
+  font-weight: bold;
+}
+.rank .stars { color: #e6a23c; letter-spacing: 1px; }
+
+.user-field {
+  font-size: 10px;
+  color: #666666;
+}
+.user-field strong { color: #333333; font-weight: normal; }
+.user-field .value { color: #333333; }
+
+.post-foot {
+  padding: 4px 8px;
+  background: #efefef;
+  border-top: 1px solid #d6d6d6;
+  font-size: 10px;
+  color: #777777;
+}
+.post-foot .sig-label { font-style: italic; }
+
+.signature {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px dashed #c8c8c8;
+  color: #6b6b6b;
+  font-size: 10px;
+  line-height: 1.5;
+}
+.signature .sig-rule { color: #b0b0b0; letter-spacing: 1px; }
+
+/* ---------- profile page ---------- */
+
+.profile-stats {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 1px;
+  background: #d1d7dc;
+  border: 1px solid #98aab1;
+}
+.profile-stats td {
+  background: #efefef;
+  padding: 5px 8px;
+  font-size: 10px;
+}
+.profile-stats td.label {
+  width: 45%;
+  color: #666666;
+  background: #dee3e7;
+}
+.profile-stats td.value { color: #000000; }
+
+.contact-list { margin: 0; padding: 0; list-style: none; }
+.contact-list li { margin-bottom: 5px; font-size: 10px; }
+.contact-list li .ic {
+  display: inline-block;
+  width: 14px;
+  color: #006699;
+  font-weight: bold;
+}
+
+.bio-label {
+  display: inline-block;
+  margin-bottom: 4px;
+  padding: 1px 5px;
+  background: #006699;
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.bio {
+  font-size: 11.5px;
+  line-height: 1.72;
+  color: #1c1c1c;
+}
+.bio p { margin: 0 0 9px; }
+.bio ul { margin: 4px 0 10px 18px; padding: 0; }
+.bio li { margin-bottom: 3px; }
+.bio .editnote {
+  margin-top: 10px;
+  color: #8a8a8a;
+  font-size: 9px;
+  font-style: italic;
+}
+
+/* ---------- links page ---------- */
+
+#links-table td { vertical-align: middle; }
+.link-btn {
+  width: 88px;
+  height: 31px;
+  padding: 0 2px;
+  border: 1px solid #4a4a4a;
+  background: linear-gradient(#0b5f8a, #063d5c);
+  color: #ffffff;
+  font-family: "Courier New", monospace;
+  font-size: 9px;
+  font-weight: bold;
+  line-height: 29px;
+  text-align: center;
+  display: block;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.link-btn.alt {
+  background: linear-gradient(#2f7d3a, #14451d);
+  text-shadow: 0 1px 0 #00000055;
+}
+.link-btn.warm {
+  background: linear-gradient(#c77b1f, #7a4308);
+  text-shadow: 0 1px 0 #00000055;
+}
+
+.link-title { font-weight: bold; font-size: 11px; }
+.link-url {
+  display: block;
+  margin-top: 1px;
+  color: #777777;
+  font-family: "Courier New", monospace;
+  font-size: 9.5px;
+  word-break: break-all;
+}
+.link-desc { display: block; margin-top: 3px; color: #444444; font-size: 10px; line-height: 1.5; }
+
+.notice {
+  margin: 8px 0;
+  padding: 7px 9px;
+  border: 1px solid #c9b25a;
+  background: #fffbe6;
+  color: #6d5400;
+  font-size: 10.5px;
+  line-height: 1.55;
+}
+.notice strong { color: #4d3b00; }
+
+/* ---------- footer ---------- */
+
+#footer {
+  margin: 16px 0 34px;
+  padding-top: 10px;
+  border-top: 1px solid #c9c9c9;
+  text-align: center;
+  color: #5a5a5a;
+  font-size: 10px;
+  line-height: 1.8;
+}
+#footer a { color: #006699; }
+#footer .fineprint { color: #8a8a8a; font-size: 9px; }
+#footer .legacy { color: #777777; font-size: 9px; font-family: Verdana, Arial, sans-serif; }
+
+.backtop {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-size: 10px;
+}
+
+/* ---------- misc ---------- */
+
+.small { font-size: 10px; color: #666666; }
+.center { text-align: center; }
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 720px) {
+  #header { flex-direction: column; align-items: flex-start; }
+  #header-right { text-align: left; flex-basis: auto; width: 100%; }
+  #logo .logo-main { font-size: 22px; }
+
+  /* Stack the postbit on narrow screens */
+  table.post,
+  table.post tbody,
+  table.post tr,
+  table.post td { display: block; width: auto !important; }
+
+  table.post td.post-user {
+    border-bottom: 1px solid #ffffff;
+    text-align: left;
+    padding: 10px;
+  }
+  table.post td.post-user .avatar { margin: 0 0 8px; }
+  table.post td.post-user .user-field { text-align: left !important; }
+  table.post td.post-body { width: auto; }
+
+  .post-head .posted { float: none; display: block; }
+  .page-title { font-size: 15px; }
+}
